@@ -1,5 +1,21 @@
 # Changelog
 
+## Tarea 3 — búsqueda y filtrado de reportes (backend)
+
+Rama: `feature/reportes-query-filtros` · Issue #53 (Jira SCRUM-224).
+
+### Agregado (feature)
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | `GET /reportes` acepta filtros combinables: `q` (título y descripción), `estado`, `categoria_id`, `torre`, `desde` y `hasta`, además de la paginación existente. | `reportes_controller.rb` |
+| 2 | **`ReportesQuery`**: objeto de consulta que arma la búsqueda, en vez de condicionales en el controlador. `%` y `_` en `q` y `torre` se tratan como texto, no como comodines. | `app/queries/reportes_query.rb` |
+| 3 | Un valor inválido (estado desconocido, categoría no numérica, fecha mal formada, `desde` posterior a `hasta`) responde `422` con el motivo. | `reportes_controller.rb` |
+
+### Tests
+
+20 tests nuevos en `test/integration/reportes_filtros_test.rb` (80 en total): cada filtro, sus combinaciones, la paginación con filtros, los valores inválidos y el `401` sin token. Incluye la **torre/unidad**: se lista, se crea, el autor la edita y el cambio queda filtrable, y un administrador no puede editarla en un reporte ajeno (`403`).
+
 ## Tarea 2 — roles de usuario (backend)
 
 Rama: `feature/roles-migracion` · Primer paso de la sección 7 del enunciado (roles y autorización). Las reglas de autorización por rol van en una rama aparte.

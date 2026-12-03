@@ -87,6 +87,23 @@ Endpoints base:
 - `GET/POST /reportes`, `GET/PATCH/DELETE /reportes/:id`
 - `GET/POST /reportes/:reporte_id/comentarios`, `PATCH/DELETE /reportes/:reporte_id/comentarios/:id`
 
+### Filtros de `GET /reportes`
+
+Todos son opcionales y se pueden combinar; un filtro vacío se ignora. Sin filtros devuelve todos los reportes.
+
+| Parámetro | Qué hace |
+|---|---|
+| `q` | Texto en el título o la descripción (sin distinguir mayúsculas) |
+| `estado` | `pendiente`, `en_progreso` o `resuelto` |
+| `categoria_id` | Id de la categoría |
+| `torre` | Texto en la torre/unidad (sin distinguir mayúsculas, coincidencia parcial) |
+| `desde`, `hasta` | Fecha de creación, `AAAA-MM-DD`, ambos días inclusive |
+| `page`, `per_page` | Paginación (máx. 100); el total filtrado va en `X-Total-Count` |
+
+Ejemplo: `GET /reportes?q=ascensor&estado=pendiente&torre=torre%20a&desde=2026-11-01&per_page=20`.
+Un valor inválido (estado desconocido, fecha mal formada, `desde` posterior a `hasta`) responde `422` con el motivo en `errors`.
+La consulta vive en `app/queries/reportes_query.rb`.
+
 Reglas de la API:
 
 - Todo (salvo `/signup`, `/login`, `/health` y `/up`) requiere `Authorization: Bearer <token>`; sin token → `401`.
