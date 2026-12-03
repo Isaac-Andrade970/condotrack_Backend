@@ -6,8 +6,14 @@ class ReportesController < ApplicationController
   before_action :authorize_update!, only: :update
   before_action -> { authorize_owner!(@reporte) }, only: :destroy
 
+  # Un filtro con un valor inválido (estado desconocido, fecha mal formada...) es
+  # un 422 con el motivo, no un listado vacío que parezca correcto.
+  rescue_from ReportesQuery::ParametroInvalido do |error|
+    render json: { errors: [ error.message ] }, status: :unprocessable_entity
+  end
+
   def index
-    render json: paginate(Reporte.order(:created_at, :id))
+    render json: paginate(ReportesQuery.new(params).call)
   end
 
   def show
