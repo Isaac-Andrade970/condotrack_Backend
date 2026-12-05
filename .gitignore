@@ -1,8 +1,9 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore all environment files.
+# Ignore all environment files (menos la plantilla .env.example, que no tiene secretos).
 /.env*
+!/.env.example
 
 # Ignore all logfiles and tempfiles.
 /log/*

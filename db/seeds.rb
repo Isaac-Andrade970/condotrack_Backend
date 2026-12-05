@@ -1,10 +1,13 @@
 # Datos de ejemplo para desarrollo y para que el docente pueda probar la app.
 # Es idempotente: se puede ejecutar varias veces con `bin/rails db:seed`.
 #
-# Usuarios de prueba (solo demo, no usar estas claves en un entorno real):
-#   admin@condotrack.cl  / password123  (rol administrador)
-#   demo@condotrack.cl   / password123  (rol residente)
-#   vecino@condotrack.cl / password123  (rol residente)
+# Usuarios de prueba (solo desarrollo y test): un administrador y dos residentes.
+#   admin@condotrack.cl  (rol administrador)
+#   demo@condotrack.cl   (rol residente)
+#   vecino@condotrack.cl (rol residente)
+# La clave de los tres sale de SEED_PASSWORD. Si no se define, se genera una al azar
+# y se muestra una sola vez al crear los usuarios (no hay claves conocidas en el repo):
+#   SEED_PASSWORD=... bin/rails db:seed
 #
 # En producción NO se crean claves conocidas: solo el administrador, con la clave
 # que se pase en SEED_ADMIN_PASSWORD (y SEED_ADMIN_EMAIL, opcional):
@@ -31,12 +34,22 @@ if Rails.env.production?
   return
 end
 
+clave_definida = ENV["SEED_PASSWORD"].presence
+clave = clave_definida || SecureRandom.alphanumeric(16)
+usuarios_nuevos = User.where(email: %w[admin@condotrack.cl demo@condotrack.cl vecino@condotrack.cl]).count < 3
+
 admin = sembrar_usuario(email: "admin@condotrack.cl", nombre: "Administrador Demo",
-  rol: "administrador", password: "password123")
+  rol: "administrador", password: clave)
 demo = sembrar_usuario(email: "demo@condotrack.cl", nombre: "Usuario Demo",
-  rol: "residente", password: "password123")
+  rol: "residente", password: clave)
 vecino = sembrar_usuario(email: "vecino@condotrack.cl", nombre: "Vecino Demo",
-  rol: "residente", password: "password123")
+  rol: "residente", password: clave)
+
+# La clave solo se fija al crear un usuario; si se generó al azar, hay que mostrarla
+# ahora porque no se guarda en ningún otro lado.
+if usuarios_nuevos && clave_definida.nil?
+  puts "Clave generada para los usuarios de prueba (anótela, no se vuelve a mostrar): #{clave}"
+end
 
 categorias = {
   "Ascensores" => "Fallas o detenciones de ascensores",

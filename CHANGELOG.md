@@ -97,3 +97,15 @@ Comandos: `bin/rails test`, `bin/rubocop` (0 offenses) y `bin/brakeman` (0 warni
 
 - Swagger/OpenAPI y rate limiting en login (extras de la sección B).
 - Todos los cambios del frontend (sección C), por ejemplo mostrar `usuario_nombre`, manejar el `401` y manejar el `403`.
+
+## Tarea 3 — sin claves conocidas en el repositorio (backend)
+
+Issue #54 (Jira SCRUM-244).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Los seeds de desarrollo y test ya no usan una clave fija escrita en el código: la clave de los 3 usuarios sale de `SEED_PASSWORD` o, si no se define, se genera al azar y se muestra una sola vez al crear los usuarios. | `db/seeds.rb` |
+| 2 | Se quitó la clave fija de ejemplo del README (tabla de seeds y ejemplo de `/signup`), de los seeds y de los tests, que usan otra clave de prueba. Ya no queda ninguna clave conocida en el repositorio. | `README.md`, `test/` |
+| 3 | Nuevo `.env.example` con todas las variables de entorno, sin valores secretos; `.gitignore` deja de ignorarlo. | `.env.example`, `.gitignore` |
+
+Tests: `test/seeds_test.rb` ahora comprueba la clave de `SEED_PASSWORD`, la clave al azar (se muestra una vez y no se repite al volver a correr los seeds) y que producción sigue exigiendo `SEED_ADMIN_PASSWORD`.
