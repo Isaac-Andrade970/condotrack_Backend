@@ -28,7 +28,13 @@ Detectar secretos publicados accidentalmente en el backend Rails y en el histori
 
 ## Evidencia de SCRUM-242
 
-- Rama prevista: `feature/scrum-242-gitleaks`.
+
+## Evidencia de SCRUM-242
+
+- Rama: `feature/scrum-242-gitleaks`.
+- Estado: validado el 7 de diciembre de 2026.
+- Resultado: 31 commits examinados, sin secretos detectados.
+- Alcance: historial Git alcanzable desde la rama actual.
+- Evidencia: https://github.com/Isaac-Andrade970/condotrack_Backend/actions/runs/47869151897
 - PR del backend: pendiente de crear.
-- Resultado del escaneo: pendiente de ejecutar y verificar en GitHub Actions.
 - La ausencia de alertas no garantiza que no existan secretos o vulnerabilidades de otro tipo.
