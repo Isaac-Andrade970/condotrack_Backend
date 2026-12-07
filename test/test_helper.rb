@@ -19,8 +19,8 @@ module ActiveSupport
       Categoria.create!(nombre: nombre)
     end
 
-    def crear_reporte(usuario:, categoria: crear_categoria, titulo: "Reporte de prueba")
-      Reporte.create!(titulo: titulo, usuario: usuario, categoria: categoria)
+    def crear_reporte(usuario:, categoria: crear_categoria, titulo: "Reporte de prueba", **extra)
+      Reporte.create!(titulo: titulo, usuario: usuario, categoria: categoria, **extra)
     end
 
     def crear_comentario(reporte:, usuario:, contenido: "Comentario de prueba")
