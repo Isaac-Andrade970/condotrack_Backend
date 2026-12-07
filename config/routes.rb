@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   resources :reportes, only: [ :index, :show, :create, :update, :destroy ] do
     resources :comentarios, only: [ :index, :create, :update, :destroy ]
   end
+  get "/metricas", to: "metricas#index"
 
   # Cualquier otra ruta responde 404 en JSON (en vez de cuerpo vacío). Debe ir
   # al final y excluye /rails/* (rutas internas de los engines de Rails).
