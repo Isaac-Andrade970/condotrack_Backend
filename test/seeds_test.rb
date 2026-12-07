@@ -18,12 +18,29 @@ class SeedsTest < ActiveSupport::TestCase
     assert_equal "residente", User.find_by!(email: "vecino@condotrack.cl").rol
   end
 
-  test "los usuarios de los seeds pueden iniciar sesión" do
-    Rails.application.load_seed
+  test "los usuarios de los seeds usan la clave de SEED_PASSWORD" do
+    con_env("SEED_PASSWORD" => "clave-de-los-seeds-1") { Rails.application.load_seed }
 
     %w[admin demo vecino].each do |nombre|
-      assert User.find_by!(email: "#{nombre}@condotrack.cl").authenticate("password123")
+      assert User.find_by!(email: "#{nombre}@condotrack.cl").authenticate("clave-de-los-seeds-1")
     end
+  end
+
+  test "sin SEED_PASSWORD genera una clave al azar, la muestra una vez y no usa claves conocidas" do
+    con_env("SEED_PASSWORD" => nil) { Rails.application.load_seed }
+    clave = $stdout.string[/anótela, no se vuelve a mostrar\): (\w+)/, 1]
+
+    assert_equal 16, clave.to_s.length
+    %w[admin demo vecino].each do |nombre|
+      usuario = User.find_by!(email: "#{nombre}@condotrack.cl")
+      assert usuario.authenticate(clave)
+    end
+
+    # Al correrlos otra vez no hay usuarios nuevos: no se vuelve a imprimir ninguna clave.
+    $stdout.truncate(0)
+    $stdout.rewind
+    con_env("SEED_PASSWORD" => nil) { Rails.application.load_seed }
+    assert_no_match(/anótela/, $stdout.string)
   end
 
   test "es idempotente y corrige un rol cambiado a mano" do
@@ -53,12 +70,20 @@ class SeedsTest < ActiveSupport::TestCase
     admin = User.first
     assert admin.administrador?
     assert admin.authenticate("clave-secreta-123")
-    assert_not admin.authenticate("password123")
     assert_equal 0, Reporte.count
     assert_equal 0, Categoria.count
   end
 
   private
+
+  # Ejecuta el bloque con esas variables de entorno (nil las borra) y las restaura al terminar.
+  def con_env(variables)
+    antes = variables.keys.to_h { |nombre| [ nombre, ENV[nombre] ] }
+    variables.each { |nombre, valor| valor ? ENV[nombre] = valor : ENV.delete(nombre) }
+    yield
+  ensure
+    antes.each { |nombre, valor| valor ? ENV[nombre] = valor : ENV.delete(nombre) }
+  end
 
   def en_produccion(password:)
     entorno = Rails.env

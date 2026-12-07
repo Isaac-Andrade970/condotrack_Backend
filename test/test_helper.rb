@@ -11,7 +11,7 @@ module ActiveSupport
     fixtures :all
 
     # Helpers de datos: los tests crean sus propios registros (sin fixtures).
-    def crear_usuario(email: "user#{SecureRandom.hex(3)}@test.cl", nombre: "Usuario Test", password: "password123", rol: "residente")
+    def crear_usuario(email: "user#{SecureRandom.hex(3)}@test.cl", nombre: "Usuario Test", password: "clave-de-prueba-123", rol: "residente")
       User.create!(email: email, nombre: nombre, password: password, rol: rol)
     end
 
