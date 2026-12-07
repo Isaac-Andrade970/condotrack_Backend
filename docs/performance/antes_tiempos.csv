@@ -1,0 +1,121 @@
+﻿escenario,iteracion,tiempo_ms,endpoint
+A - Listado paginado,1,21,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,2,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,3,23,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,4,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,5,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,6,17,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,7,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,8,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,9,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,10,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,11,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,12,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,13,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,14,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,15,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,16,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,17,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,18,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,19,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,20,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,21,9,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,22,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,23,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,24,12,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,25,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,26,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,27,11,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,28,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,29,10,http://localhost:3000/reportes?page=1&per_page=20
+A - Listado paginado,30,10,http://localhost:3000/reportes?page=1&per_page=20
+B - Filtro por estado,1,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,2,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,3,10,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,4,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,5,10,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,6,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,7,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,8,18,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,9,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,10,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,11,12,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,12,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,13,10,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,14,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,15,10,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,16,12,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,17,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,18,12,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,19,10,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,20,13,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,21,12,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,22,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,23,12,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,24,13,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,25,10,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,26,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,27,13,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,28,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,29,10,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+B - Filtro por estado,30,11,http://localhost:3000/reportes?estado=pendiente&page=1&per_page=20
+C - Búsqueda por texto,1,19,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,2,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,3,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,4,19,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,5,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,6,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,7,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,8,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,9,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,10,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,11,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,12,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,13,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,14,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,15,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,16,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,17,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,18,19,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,19,19,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,20,19,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,21,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,22,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,23,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,24,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,25,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,26,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,27,17,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,28,19,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,29,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+C - Búsqueda por texto,30,18,http://localhost:3000/reportes?q=ascensor&page=1&per_page=20
+D - Filtros combinados,1,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,2,15,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,3,15,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,4,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,5,21,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,6,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,7,12,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,8,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,9,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,10,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,11,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,12,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,13,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,14,15,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,15,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,16,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,17,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,18,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,19,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,20,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,21,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,22,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,23,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,24,15,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,25,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,26,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,27,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,28,14,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,29,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
+D - Filtros combinados,30,13,http://localhost:3000/reportes?estado=pendiente&q=ascensor&page=1&per_page=20
