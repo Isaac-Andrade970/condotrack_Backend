@@ -10,7 +10,7 @@
 - **Respaldo privado:** `condotrack_t3_antes.dump` (conservar fuera del repositorio, contiene información de usuarios).
 - **Herramienta:** Postman Collection Runner (modo Functional, Local).
 - **Retraso configurado:** 100 ms entre solicitudes.
-- **Código / commit exacto:** **pendiente de registrar desde GitHub Desktop** antes de la comparación. El nombre de la rama no prueba por sí solo el hash usado.
+- **Código / commit exacto:** bf977b76181dfbf55bff2e280301a93c3dae3d88 (rama feature/reportes-query-filtros, PR #63; versión local utilizada para construir la imagen Docker de la medición ANTES).
 
 ## Escenarios y resultados
 
