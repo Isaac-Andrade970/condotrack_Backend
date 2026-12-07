@@ -1,0 +1,262 @@
+{
+  "info": {
+    "_postman_id": "c7325f8a-e1e2-43f1-aa4f-886ff1fa386a",
+    "name": "CondoTrack T3 - SCRUM-233 - Medición ANTES y DESPUÉS",
+    "description": "Comparación controlada del endpoint GET /reportes. En la rama con filtros (PR #63) y antes de la corrección de rendimiento (SCRUM-235). Cada request de la carpeta de medición se ejecuta 30 veces (120 solicitudes en total). No contiene credenciales.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60751936",
+    "_collection_link": "https://go.postman.co/collection/60751936-c7325f8a-e1e2-43f1-aa4f-886ff1fa386a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Preparación - NO medir",
+      "item": [
+        {
+          "name": "01 - Iniciar sesión (ejecutar una sola vez)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login correcto', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.test('Token recibido', function () { pm.expect(data.token).to.be.a('string').and.not.empty; });",
+                  "  if (data.token && pm.environment) { pm.environment.set('token', data.token); }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{email}}\", \"password\": \"{{password}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Ejecutar individualmente una vez; NO incluir en la medición repetida. Las credenciales van en un entorno local privado, no en la colección."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Medición - Ejecutar 30 iteraciones",
+      "item": [
+        {
+          "name": "A - Listado paginado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Respuesta JSON es un arreglo', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+                  "pm.test('Incluye X-Total-Count', function () { pm.expect(pm.response.headers.has('X-Total-Count')).to.equal(true); });",
+                  "console.log(pm.info.requestName + ' | iter=' + (pm.info.iteration + 1) + ' | ms=' + pm.response.responseTime + ' | total=' + pm.response.headers.get('X-Total-Count'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes?page=1&per_page=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Medir 30 iteraciones con una base de datos fijada. Guardar resultados ANTES y DESPUES de la misma consulta."
+          },
+          "response": []
+        },
+        {
+          "name": "B - Filtro por estado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Respuesta JSON es un arreglo', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+                  "pm.test('Incluye X-Total-Count', function () { pm.expect(pm.response.headers.has('X-Total-Count')).to.equal(true); });",
+                  "console.log(pm.info.requestName + ' | iter=' + (pm.info.iteration + 1) + ' | ms=' + pm.response.responseTime + ' | total=' + pm.response.headers.get('X-Total-Count'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes?estado={{estado}}&page=1&per_page=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "{{estado}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Medir 30 iteraciones con una base de datos fijada. Guardar resultados ANTES y DESPUES de la misma consulta."
+          },
+          "response": []
+        },
+        {
+          "name": "C - Búsqueda por texto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Respuesta JSON es un arreglo', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+                  "pm.test('Incluye X-Total-Count', function () { pm.expect(pm.response.headers.has('X-Total-Count')).to.equal(true); });",
+                  "console.log(pm.info.requestName + ' | iter=' + (pm.info.iteration + 1) + ' | ms=' + pm.response.responseTime + ' | total=' + pm.response.headers.get('X-Total-Count'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes?q={{q}}&page=1&per_page=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "{{q}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Medir 30 iteraciones con una base de datos fijada. Guardar resultados ANTES y DESPUES de la misma consulta."
+          },
+          "response": []
+        },
+        {
+          "name": "D - Filtros combinados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Respuesta JSON es un arreglo', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+                  "pm.test('Incluye X-Total-Count', function () { pm.expect(pm.response.headers.has('X-Total-Count')).to.equal(true); });",
+                  "console.log(pm.info.requestName + ' | iter=' + (pm.info.iteration + 1) + ' | ms=' + pm.response.responseTime + ' | total=' + pm.response.headers.get('X-Total-Count'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes?estado={{estado}}&q={{q}}&page=1&per_page=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "{{estado}}"
+                },
+                {
+                  "key": "q",
+                  "value": "{{q}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Medir 30 iteraciones con una base de datos fijada. Guardar resultados ANTES y DESPUES de la misma consulta."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
