@@ -136,6 +136,11 @@ Reglas de la API:
 
 `401` = sin token válido. `403` = autenticado, pero sin permiso para esa acción.
 
+Esta tabla está cubierta por tests: `test/integration/cobertura_401_403_test.rb` recorre **todas las rutas** de
+`config/routes.rb` contra una tabla de permisos y comprueba, endpoint por endpoint, el `401` sin token (o con un token
+inválido) y el `403` para quien no tiene permiso, sin dejar cambios en la base. Si se agrega una ruta nueva sin
+declararla en esa tabla (o en la lista de rutas públicas), el test falla; así no queda ningún endpoint sin proteger por olvido.
+
 ## Variables de entorno
 
 | Variable | Para qué | Por defecto |
