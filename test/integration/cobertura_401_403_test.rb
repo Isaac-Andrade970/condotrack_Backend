@@ -35,7 +35,9 @@ class Cobertura401403Test < ActionDispatch::IntegrationTest
     { verbo: "POST", ruta: "/reportes/:reporte_id/comentarios", exige: :sesion, datos: { contenido: "Hola" } },
     { verbo: "PATCH", ruta: "/reportes/:reporte_id/comentarios/:id", recurso: :comentario, exige: :autor,
       datos: { contenido: "Cambio" } },
-    { verbo: "DELETE", ruta: "/reportes/:reporte_id/comentarios/:id", recurso: :comentario, exige: :autor }
+    { verbo: "DELETE", ruta: "/reportes/:reporte_id/comentarios/:id", recurso: :comentario, exige: :autor },
+
+    { verbo: "GET", ruta: "/metricas", exige: :administrador }
   ].freeze
 
   # Rutas reales de la aplicación, como "VERBO /ruta" (sin el formato ni las rutas internas de Rails).
