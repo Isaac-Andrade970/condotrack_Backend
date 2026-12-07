@@ -2,7 +2,7 @@ require "test_helper"
 
 class AuthTest < ActionDispatch::IntegrationTest
   test "POST /signup crea el usuario y devuelve token (201) sin exponer password_digest" do
-    post "/signup", params: { email: "nuevo@test.cl", password: "password123", nombre: "Nuevo" }, as: :json
+    post "/signup", params: { email: "nuevo@test.cl", password: "clave-de-prueba-123", nombre: "Nuevo" }, as: :json
 
     assert_response :created
     assert response.parsed_body["token"].present?
@@ -19,16 +19,16 @@ class AuthTest < ActionDispatch::IntegrationTest
   end
 
   test "POST /login con credenciales válidas devuelve token (200)" do
-    crear_usuario(email: "ok@test.cl", password: "password123")
+    crear_usuario(email: "ok@test.cl", password: "clave-de-prueba-123")
 
-    post "/login", params: { email: "ok@test.cl", password: "password123" }, as: :json
+    post "/login", params: { email: "ok@test.cl", password: "clave-de-prueba-123" }, as: :json
 
     assert_response :ok
     assert response.parsed_body["token"].present?
   end
 
   test "POST /login con contraseña incorrecta responde 401" do
-    crear_usuario(email: "ok@test.cl", password: "password123")
+    crear_usuario(email: "ok@test.cl", password: "clave-de-prueba-123")
 
     post "/login", params: { email: "ok@test.cl", password: "incorrecta" }, as: :json
 
@@ -37,7 +37,7 @@ class AuthTest < ActionDispatch::IntegrationTest
   end
 
   test "POST /login con un email que no existe responde 401" do
-    post "/login", params: { email: "nadie@test.cl", password: "password123" }, as: :json
+    post "/login", params: { email: "nadie@test.cl", password: "clave-de-prueba-123" }, as: :json
 
     assert_response :unauthorized
   end
@@ -54,7 +54,7 @@ class AuthTest < ActionDispatch::IntegrationTest
   end
 
   test "POST /signup crea al usuario como residente y devuelve su rol" do
-    post "/signup", params: { email: "nuevo@test.cl", password: "password123", nombre: "Nuevo" }, as: :json
+    post "/signup", params: { email: "nuevo@test.cl", password: "clave-de-prueba-123", nombre: "Nuevo" }, as: :json
 
     assert_response :created
     assert_equal "residente", response.parsed_body.dig("user", "rol")
@@ -62,7 +62,7 @@ class AuthTest < ActionDispatch::IntegrationTest
 
   test "POST /signup ignora el rol enviado: nadie se registra como administrador" do
     post "/signup",
-      params: { email: "intruso@test.cl", password: "password123", nombre: "Intruso", rol: "administrador" },
+      params: { email: "intruso@test.cl", password: "clave-de-prueba-123", nombre: "Intruso", rol: "administrador" },
       as: :json
 
     assert_response :created
@@ -71,13 +71,13 @@ class AuthTest < ActionDispatch::IntegrationTest
   end
 
   test "POST /login devuelve el rol de cada usuario" do
-    crear_usuario(email: "residente@test.cl", password: "password123")
-    crear_usuario(email: "admin@test.cl", password: "password123", rol: "administrador")
+    crear_usuario(email: "residente@test.cl", password: "clave-de-prueba-123")
+    crear_usuario(email: "admin@test.cl", password: "clave-de-prueba-123", rol: "administrador")
 
-    post "/login", params: { email: "residente@test.cl", password: "password123" }, as: :json
+    post "/login", params: { email: "residente@test.cl", password: "clave-de-prueba-123" }, as: :json
     assert_equal "residente", response.parsed_body.dig("user", "rol")
 
-    post "/login", params: { email: "admin@test.cl", password: "password123" }, as: :json
+    post "/login", params: { email: "admin@test.cl", password: "clave-de-prueba-123" }, as: :json
     assert_equal "administrador", response.parsed_body.dig("user", "rol")
   end
 

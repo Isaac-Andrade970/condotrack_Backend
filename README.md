@@ -87,6 +87,23 @@ Endpoints base:
 - `GET/POST /reportes`, `GET/PATCH/DELETE /reportes/:id`
 - `GET/POST /reportes/:reporte_id/comentarios`, `PATCH/DELETE /reportes/:reporte_id/comentarios/:id`
 
+### Filtros de `GET /reportes`
+
+Todos son opcionales y se pueden combinar; un filtro vacío se ignora. Sin filtros devuelve todos los reportes.
+
+| Parámetro | Qué hace |
+|---|---|
+| `q` | Texto en el título o la descripción (sin distinguir mayúsculas) |
+| `estado` | `pendiente`, `en_progreso` o `resuelto` |
+| `categoria_id` | Id de la categoría |
+| `torre` | Texto en la torre/unidad (sin distinguir mayúsculas, coincidencia parcial) |
+| `desde`, `hasta` | Fecha de creación, `AAAA-MM-DD`, ambos días inclusive |
+| `page`, `per_page` | Paginación (máx. 100); el total filtrado va en `X-Total-Count` |
+
+Ejemplo: `GET /reportes?q=ascensor&estado=pendiente&torre=torre%20a&desde=2026-11-01&per_page=20`.
+Un valor inválido (estado desconocido, fecha mal formada, `desde` posterior a `hasta`) responde `422` con el motivo en `errors`.
+La consulta vive en `app/queries/reportes_query.rb`.
+
 Reglas de la API:
 
 - Todo (salvo `/signup`, `/login`, `/health` y `/up`) requiere `Authorization: Bearer <token>`; sin token → `401`.
@@ -133,17 +150,30 @@ declararla en esa tabla (o en la lista de rutas públicas), el test falla; así 
 | `CORS_ORIGINS` | Orígenes permitidos, separados por coma | Vercel, `condotrack.frubilarz.cl` y `localhost:5173` |
 | `CONDOTRACK_DB_USERNAME` / `_PASSWORD` / `_HOST` | Conexión PostgreSQL en desarrollo | `condotrack_backend` / `condotrack_dev_pw` / `localhost` |
 | `CONDOTRACK_DISABLE_BOOTSNAP` | Desactiva bootsnap en Windows con rutas con tilde o ñ | — |
+| `SEED_PASSWORD` | Clave de los 3 usuarios de prueba de `bin/rails db:seed` (solo desarrollo y test) | Al azar (se muestra una vez) |
+| `SEED_ADMIN_PASSWORD` / `SEED_ADMIN_EMAIL` | Clave (obligatoria) y email del administrador que crean los seeds **en producción** | — / `admin@condotrack.cl` |
+
+`.env.example` lista todas las variables sin valores secretos. La app **no carga archivos `.env` sola**: cópielo a `.env` (está en `.gitignore`) y expórtelo en su terminal, por ejemplo `set -a; source .env; set +a` en bash. En producción las claves viven en las credenciales de Jenkins, nunca en el repositorio.
 
 ## Datos de ejemplo (seeds)
 
 `bin/rails db:seed` crea (de forma idempotente) 3 usuarios, 5 categorías, 3 reportes y 2 comentarios.
 
-| Rol | Email | Clave |
-|---|---|---|
-| `administrador` | `admin@condotrack.cl` | `password123` |
-| `residente` | `demo@condotrack.cl` | `password123` |
-| `residente` | `vecino@condotrack.cl` | `password123` |
+| Rol | Email |
+|---|---|
+| `administrador` | `admin@condotrack.cl` |
+| `residente` | `demo@condotrack.cl` |
+| `residente` | `vecino@condotrack.cl` |
 
+Los tres usuarios comparten una clave que **no está en el repositorio**. Hay dos formas de definirla:
+
+```bash
+SEED_PASSWORD='elija-una-clave' bin/rails db:seed   # usa esa clave
+bin/rails db:seed                                   # genera una al azar y la muestra una sola vez
+```
+
+Si se genera al azar, anótela al verla: no se guarda en ningún lado y no se vuelve a mostrar. La clave solo se
+fija cuando el usuario se crea; para cambiarla después, borre el usuario o use `bin/rails console`.
 Volver a correr los seeds no duplica nada y deja el rol de cada usuario como en la tabla.
 En **producción** los seeds no crean claves conocidas ni datos de ejemplo: solo el administrador, con
 `SEED_ADMIN_PASSWORD` (obligatoria) y `SEED_ADMIN_EMAIL` (opcional, por defecto `admin@condotrack.cl`).
@@ -242,7 +272,7 @@ URL: <https://apicondotrack.frubilarz.cl> · Health check: <https://apicondotrac
 
 En producción no hay usuarios precargados (las seeds no se ejecutan solas en el deploy) — la API
 permite registro abierto y todo registro nuevo es `residente`. En desarrollo, `bin/rails db:seed` crea un
-usuario por rol (ver arriba). El administrador de producción se crea una sola vez, con una clave que se elige
+usuario por rol (ver arriba; la clave la define quien corre los seeds). El administrador de producción se crea una sola vez, con una clave que se elige
 en ese momento:
 
 ```bash
@@ -254,7 +284,7 @@ Para probar la API en producción como residente:
 ```bash
 curl -X POST https://apicondotrack.frubilarz.cl/signup \
   -H "Content-Type: application/json" \
-  -d '{"email":"tuemail@ejemplo.cl","password":"password123","nombre":"Tu Nombre"}'
+  -d '{"email":"tuemail@ejemplo.cl","password":"<su-clave>","nombre":"Tu Nombre"}'
 ```
 
 Devuelve `{ token, user }`; usa ese `token` como `Authorization: Bearer <token>` en el

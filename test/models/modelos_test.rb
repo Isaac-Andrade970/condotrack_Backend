@@ -4,17 +4,17 @@ class ModelosTest < ActiveSupport::TestCase
   test "User exige email único, formato válido, nombre y contraseña mínima" do
     crear_usuario(email: "dup@test.cl")
 
-    assert_not User.new(email: "dup@test.cl", nombre: "X", password: "password123").valid?, "email duplicado"
-    assert_not User.new(email: "no-es-email", nombre: "X", password: "password123").valid?, "formato de email"
-    assert_not User.new(email: "a@test.cl", nombre: "", password: "password123").valid?, "nombre vacío"
+    assert_not User.new(email: "dup@test.cl", nombre: "X", password: "clave-de-prueba-123").valid?, "email duplicado"
+    assert_not User.new(email: "no-es-email", nombre: "X", password: "clave-de-prueba-123").valid?, "formato de email"
+    assert_not User.new(email: "a@test.cl", nombre: "", password: "clave-de-prueba-123").valid?, "nombre vacío"
     assert_not User.new(email: "b@test.cl", nombre: "X", password: "123").valid?, "contraseña corta"
   end
 
   test "User guarda la contraseña con hash (no en texto plano)" do
-    usuario = crear_usuario(password: "password123")
+    usuario = crear_usuario(password: "clave-de-prueba-123")
 
-    assert_not_equal "password123", usuario.password_digest
-    assert usuario.authenticate("password123")
+    assert_not_equal "clave-de-prueba-123", usuario.password_digest
+    assert usuario.authenticate("clave-de-prueba-123")
     assert_not usuario.authenticate("otra-clave")
   end
 
@@ -23,7 +23,7 @@ class ModelosTest < ActiveSupport::TestCase
     assert crear_usuario(rol: "administrador").administrador?
     assert_not crear_usuario.administrador?
 
-    assert_not User.new(email: "r@test.cl", nombre: "X", password: "password123", rol: "inventado").valid?
+    assert_not User.new(email: "r@test.cl", nombre: "X", password: "clave-de-prueba-123", rol: "inventado").valid?
   end
 
   test "la base de datos también rechaza roles inválidos (check constraint)" do
