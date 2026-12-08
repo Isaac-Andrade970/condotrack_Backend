@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_31_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
 
   create_table "categorias", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -42,6 +43,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_31_000001) do
     t.datetime "updated_at", null: false
     t.bigint "usuario_id", null: false
     t.index [ "categoria_id" ], name: "index_reportes_on_categoria_id"
+    t.index [ "created_at", "id" ], name: "index_reportes_on_created_at_and_id"
+    t.index [ "descripcion" ], name: "index_reportes_on_descripcion_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index [ "estado", "created_at", "id" ], name: "index_reportes_on_estado_and_created_at_and_id"
+    t.index [ "titulo" ], name: "index_reportes_on_titulo_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index [ "torre_unidad" ], name: "index_reportes_on_torre_unidad_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index [ "usuario_id" ], name: "index_reportes_on_usuario_id"
     t.check_constraint "estado::text = ANY (ARRAY['pendiente'::character varying, 'en_progreso'::character varying, 'resuelto'::character varying]::text[])", name: "reportes_estado_valido"
   end
