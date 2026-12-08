@@ -311,6 +311,17 @@ en ese momento:
 docker exec -e SEED_ADMIN_PASSWORD=<clave> condotrack-backend bin/rails db:seed
 ```
 
+### Usuarios de prueba en producción (uno por rol)
+
+Para la demo hay un usuario por rol en `https://condotrack.frubilarz.cl` y `https://apicondotrack.frubilarz.cl`. **Las claves no están en el repositorio**: se entregan por mensaje privado.
+
+| Rol | Correo | Cómo se creó |
+|---|---|---|
+| `administrador` | `admin@condotrack.cl` | `bin/rails db:seed` con `SEED_ADMIN_PASSWORD` (comando de arriba) |
+| `residente` | `residente.prueba@condotrack.cl` | Registro desde la web (`/signup`); todo registro nuevo es `residente` |
+
+Para comprobarlos: iniciar sesión en la web con cada correo; el administrador ve el panel de métricas (`/dashboard`) y puede cambiar el estado de reportes ajenos, el residente no.
+
 Para probar la API en producción como residente:
 
 ```bash
