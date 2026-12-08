@@ -1,0 +1,101 @@
+name: CI - Backend
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (RuboCop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar Ruby y dependencias
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Ejecutar RuboCop
+        run: bin/rubocop
+
+  seguridad:
+    name: Seguridad (Brakeman y bundler-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar Ruby y dependencias
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Analisis estatico con Brakeman
+        run: bin/brakeman --no-pager
+
+      - name: Auditar gemas con bundler-audit
+        run: bin/bundler-audit
+
+  test:
+    name: Tests (Rails y PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar librerias del sistema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libpq-dev libvips
+
+      - name: Instalar Ruby y dependencias
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Preparar base de datos de test
+        run: bin/rails db:test:prepare
+
+      - name: Ejecutar tests
+        run: bin/rails test
+
+  build:
+    name: Build (imagen Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [lint, seguridad, test]
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Construir imagen
+        run: docker build -t condotrack-backend:ci .
