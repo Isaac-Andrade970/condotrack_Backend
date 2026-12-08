@@ -198,6 +198,16 @@ bin/rails datos_prueba:limpiar                                          # borra 
 
 El diagnóstico hecho con estos datos está en [`docs/performance/diagnostico.md`](docs/performance/diagnostico.md) (se repite con `bin/rails runner script/diagnostico_reportes.rb`).
 
+### Performance de `GET /reportes` (Problema → Análisis → Solución → Resultado)
+
+| Etapa | Documento |
+|---|---|
+| Problema y análisis (`EXPLAIN ANALYZE`, sin N+1, índices faltantes) | [`docs/performance/diagnostico.md`](docs/performance/diagnostico.md) |
+| Medición ANTES (Postman Runner, 30 iteraciones por escenario) | [`docs/performance/antes.md`](docs/performance/antes.md) |
+| Solución (5 índices, PR #75) | [`docs/performance/correccion.md`](docs/performance/correccion.md) |
+| Resultado DESPUÉS | [`docs/performance/despues.md`](docs/performance/despues.md) |
+| Colección de Postman | [`docs/postman/CondoTrack_T3_collection.json`](docs/postman/CondoTrack_T3_collection.json) |
+
 ## Tests, lint y seguridad
 
 ```bash
@@ -226,9 +236,11 @@ docker run -d --name condotrack-backend -p 3000:80 \
 
 El contenedor escucha en el puerto **80** (Thruster delante de Puma).
 
-## CI/CD (Jenkins)
+## CI/CD (GitHub Actions y Jenkins)
 
-La unica CI del repo es Jenkins (no hay workflows de GitHub Actions). Para que el estado de
+**GitHub Actions** (`.github/workflows/ci.yml` y `gitleaks.yml`) corre en cada push y Pull Request con cuatro jobs: **Lint (RuboCop)**, **Seguridad (Brakeman y bundler-audit)**, **Tests (Rails y PostgreSQL)** y **Build (imagen Docker)**, más **Gitleaks** sobre el historial. La rama `main` está protegida: exige PR, 1 aprobación y esos cuatro checks en verde.
+
+**Jenkins** corre el mismo flujo en cada rama y además **despliega** la rama `production` (despliegue automático). Para que el estado de
 cada build aparezca como *check* en los PRs de GitHub, el job Multibranch necesita una
 credencial de GitHub (usuario + token) en **Branch Sources -> GitHub -> Credentials**;
 sin ella Jenkins usa la API anonima, no puede publicar estados y choca con el rate limit.

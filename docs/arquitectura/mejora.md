@@ -1,5 +1,7 @@
 # Mejora arquitectónica: reglas de reportes fuera del controlador (SCRUM-237)
 
+> **Pull Requests:** [#76](https://github.com/Isaac-Andrade970/condotrack_Backend/pull/76) (`ReportePolicy`, issue #59) y, como primera parte de la misma mejora, [#63](https://github.com/Isaac-Andrade970/condotrack_Backend/pull/63) (`ReportesQuery`, issue #54).
+
 ## Resumen
 
 Las reglas de **quién puede hacer qué con un reporte** estaban escritas como condicionales dentro de `ReportesController`. Se movieron a una clase propia, `ReportePolicy`, que el controlador solo consulta. El comportamiento de la API **no cambia**: mismos códigos y mismos mensajes. Lo que cambia es dónde vive la regla y cómo se prueba.
@@ -100,6 +102,12 @@ flowchart LR
 
 - Los tests de autorización existentes (`autorizacion_test.rb`, `recursos_test.rb` y `cobertura_401_403_test.rb`) **pasan sin modificarlos**: mismos códigos, mismos mensajes.
 - Se agregó `test/policies/reporte_policy_test.rb`, que prueba cada regla de la tabla sin armar peticiones HTTP, incluido cada campo de contenido por separado y el caso del administrador que es autor.
+
+## Beneficios obtenidos
+
+- Las reglas de autorización de reportes están en un solo archivo (`app/policies/reporte_policy.rb`) y el controlador no decide nada: pregunta `editar?` / `eliminar?` y responde 403.
+- Cada regla se prueba sin armar peticiones HTTP (9 tests nuevos); la suite pasó de 158 a 167 tests sin modificar los de autorización existentes.
+- Agregar un campo editable o una regla nueva es un cambio en un lugar, no una búsqueda de condicionales.
 
 ## Alcance y límites
 
