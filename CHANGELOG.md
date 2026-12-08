@@ -1,5 +1,21 @@
 # Changelog
 
+## Tarea 3 — búsqueda y filtrado de reportes (backend)
+
+Rama: `feature/reportes-query-filtros` · Issue #53 (Jira SCRUM-224).
+
+### Agregado (feature)
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | `GET /reportes` acepta filtros combinables: `q` (título y descripción), `estado`, `categoria_id`, `torre`, `desde` y `hasta`, además de la paginación existente. | `reportes_controller.rb` |
+| 2 | **`ReportesQuery`**: objeto de consulta que arma la búsqueda, en vez de condicionales en el controlador. `%` y `_` en `q` y `torre` se tratan como texto, no como comodines. | `app/queries/reportes_query.rb` |
+| 3 | Un valor inválido (estado desconocido, categoría no numérica, fecha mal formada, `desde` posterior a `hasta`) responde `422` con el motivo. | `reportes_controller.rb` |
+
+### Tests
+
+20 tests nuevos en `test/integration/reportes_filtros_test.rb` (80 en total): cada filtro, sus combinaciones, la paginación con filtros, los valores inválidos y el `401` sin token. Incluye la **torre/unidad**: se lista, se crea, el autor la edita y el cambio queda filtrable, y un administrador no puede editarla en un reporte ajeno (`403`).
+
 ## Tarea 2 — roles de usuario (backend)
 
 Rama: `feature/roles-migracion` · Primer paso de la sección 7 del enunciado (roles y autorización). Las reglas de autorización por rol van en una rama aparte.
@@ -97,3 +113,49 @@ Comandos: `bin/rails test`, `bin/rubocop` (0 offenses) y `bin/brakeman` (0 warni
 
 - Swagger/OpenAPI y rate limiting en login (extras de la sección B).
 - Todos los cambios del frontend (sección C), por ejemplo mostrar `usuario_nombre`, manejar el `401` y manejar el `403`.
+
+## Tarea 3 — sin claves conocidas en el repositorio (backend)
+
+Issue #54 (Jira SCRUM-244).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Los seeds de desarrollo y test ya no usan una clave fija escrita en el código: la clave de los 3 usuarios sale de `SEED_PASSWORD` o, si no se define, se genera al azar y se muestra una sola vez al crear los usuarios. | `db/seeds.rb` |
+| 2 | Se quitó la clave fija de ejemplo del README (tabla de seeds y ejemplo de `/signup`), de los seeds y de los tests, que usan otra clave de prueba. Ya no queda ninguna clave conocida en el repositorio. | `README.md`, `test/` |
+| 3 | Nuevo `.env.example` con todas las variables de entorno, sin valores secretos; `.gitignore` deja de ignorarlo. | `.env.example`, `.gitignore` |
+
+Tests: `test/seeds_test.rb` ahora comprueba la clave de `SEED_PASSWORD`, la clave al azar (se muestra una vez y no se repite al volver a correr los seeds) y que producción sigue exigiendo `SEED_ADMIN_PASSWORD`.
+
+## Tarea 3 — datos de prueba y diagnóstico de rendimiento (backend)
+
+Issue #56 (Jira SCRUM-234).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Tarea rake `datos_prueba:generar` / `datos_prueba:limpiar`: genera reportes, usuarios y categorías de forma repetible (misma semilla, mismos datos), solo toca datos marcados `PERF-T3-` y se niega a correr en producción. | `lib/datos_prueba/generador.rb`, `lib/tasks/datos_prueba.rake` |
+| 2 | Script de diagnóstico de `GET /reportes`: consultas SQL, tiempos del controlador y `EXPLAIN (ANALYZE, BUFFERS)` por escenario. | `script/diagnostico_reportes.rb` |
+| 3 | Documento de diagnóstico con hallazgos y evidencia (5.000 y 50.000 reportes): sin N+1; el listado sin paginar, el orden sin índice y la búsqueda `ILIKE` son los costos reales. | `docs/performance/diagnostico.md`, `docs/performance/evidencia/` |
+
+Tests: `test/lib/datos_prueba_test.rb` (9 tests) comprueba cantidades, repetibilidad, que no toca datos reales, la limpieza y el rechazo en producción.
+
+## Tarea 3 — índices para GET /reportes (backend)
+
+Issue #57 (Jira SCRUM-235).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Índices `(created_at, id)` y `(estado, created_at, id)` para ordenar y paginar sin leer toda la tabla, y GIN `pg_trgm` en `titulo`, `descripcion` y `torre_unidad` para las búsquedas con `ILIKE '%texto%'`. Habilita la extensión `pg_trgm`. Reversible y sin bloquear escrituras (`CONCURRENTLY`). | `db/migrate/20261208000001_add_indices_to_listado_de_reportes.rb`, `db/schema.rb` |
+| 2 | Documento con el antes/después de cada consulta (5.000 y 50.000 reportes) y lo que **no** se cambió (listado sin paginar, `COUNT`). | `docs/performance/correccion.md` |
+
+No cambia el código de la API ni sus respuestas. Tests: `test/models/indices_reportes_test.rb` (6 tests).
+
+## Tarea 3 — policy de reportes (backend)
+
+Issue #59 (Jira SCRUM-237).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Las reglas de quién edita o elimina un reporte salen del controlador a `ReportePolicy`; el controlador solo pregunta y responde 403. Mismos códigos y mismos mensajes. | `app/policies/reporte_policy.rb`, `app/controllers/reportes_controller.rb` |
+| 2 | Documento de la mejora arquitectónica: problema, decisión, diagramas antes/después y alternativas descartadas (Pundit, CanCanCan, métodos en el modelo, concern). | `docs/arquitectura/mejora.md` |
+
+Tests: los de autorización existentes pasan sin cambios; `test/policies/reporte_policy_test.rb` (9 tests) prueba cada regla sin HTTP.

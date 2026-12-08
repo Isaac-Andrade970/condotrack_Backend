@@ -11,7 +11,7 @@ module ActiveSupport
     fixtures :all
 
     # Helpers de datos: los tests crean sus propios registros (sin fixtures).
-    def crear_usuario(email: "user#{SecureRandom.hex(3)}@test.cl", nombre: "Usuario Test", password: "password123", rol: "residente")
+    def crear_usuario(email: "user#{SecureRandom.hex(3)}@test.cl", nombre: "Usuario Test", password: "clave-de-prueba-123", rol: "residente")
       User.create!(email: email, nombre: nombre, password: password, rol: rol)
     end
 
@@ -19,8 +19,8 @@ module ActiveSupport
       Categoria.create!(nombre: nombre)
     end
 
-    def crear_reporte(usuario:, categoria: crear_categoria, titulo: "Reporte de prueba")
-      Reporte.create!(titulo: titulo, usuario: usuario, categoria: categoria)
+    def crear_reporte(usuario:, categoria: crear_categoria, titulo: "Reporte de prueba", **extra)
+      Reporte.create!(titulo: titulo, usuario: usuario, categoria: categoria, **extra)
     end
 
     def crear_comentario(reporte:, usuario:, contenido: "Comentario de prueba")

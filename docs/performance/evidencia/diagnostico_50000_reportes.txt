@@ -1,0 +1,179 @@
+Reportes en la base: 50000
+PostgreSQL: 16.15
+
+==============================================================================
+A - Listado paginado
+==============================================================================
+Parámetros: page=1&per_page=20
+HTTP 200, 20 filas en el cuerpo, X-Total-Count: 50000
+Controlador: 13.6 ms en total (ActiveRecord 9.4 ms, serialización/vistas 2.4 ms)
+Consultas SQL por request: 3
+  - SELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT COUNT(*) FROM "reportes" /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT "reportes".* FROM "reportes" ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*action='index',application='CondotrackBackend',controller='reportes'*/
+
+--- EXPLAIN (ANALYZE, BUFFERS) de COUNT(*) (X-Total-Count)
+Aggregate  (cost=1896.00..1896.01 rows=1 width=8) (actual time=5.734..5.735 rows=1 loops=1)
+  Buffers: shared hit=1271
+  ->  Seq Scan on reportes  (cost=0.00..1771.00 rows=50000 width=0) (actual time=0.009..3.992 rows=50000 loops=1)
+        Buffers: shared hit=1271
+Planning Time: 0.094 ms
+Execution Time: 5.792 ms
+
+--- EXPLAIN (ANALYZE, BUFFERS) de la página
+EXPLAIN (ANALYZE, BUFFERS) SELECT "reportes".* FROM "reportes" ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*application='CondotrackBackend'*/
+                                                        QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3101.48..3101.53 rows=20 width=171) (actual time=7.716..7.722 rows=20 loops=1)
+   Buffers: shared hit=1271
+   ->  Sort  (cost=3101.48..3226.48 rows=50000 width=171) (actual time=7.715..7.718 rows=20 loops=1)
+         Sort Key: created_at, id
+         Sort Method: top-N heapsort  Memory: 34kB
+         Buffers: shared hit=1271
+         ->  Seq Scan on reportes  (cost=0.00..1771.00 rows=50000 width=171) (actual time=0.007..3.871 rows=50000 loops=1)
+               Buffers: shared hit=1271
+ Planning Time: 0.058 ms
+ Execution Time: 7.770 ms
+(10 rows)
+
+==============================================================================
+B - Filtro por estado
+==============================================================================
+Parámetros: estado=pendiente&page=1&per_page=20
+HTTP 200, 20 filas en el cuerpo, X-Total-Count: 24739
+Controlador: 17.7 ms en total (ActiveRecord 12.4 ms, serialización/vistas 2.6 ms)
+Consultas SQL por request: 3
+  - SELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT COUNT(*) FROM "reportes" WHERE "reportes"."estado" = 'pendiente' /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT "reportes".* FROM "reportes" WHERE "reportes"."estado" = 'pendiente' ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*action='index',application='CondotrackBackend',controller='reportes'*/
+
+--- EXPLAIN (ANALYZE, BUFFERS) de COUNT(*) (X-Total-Count)
+Aggregate  (cost=1957.77..1957.78 rows=1 width=8) (actual time=6.469..6.470 rows=1 loops=1)
+  Buffers: shared hit=1271
+  ->  Seq Scan on reportes  (cost=0.00..1896.00 rows=24708 width=0) (actual time=0.007..5.538 rows=24739 loops=1)
+        Filter: ((estado)::text = 'pendiente'::text)
+        Rows Removed by Filter: 25261
+        Buffers: shared hit=1271
+Planning Time: 0.047 ms
+Execution Time: 6.486 ms
+
+--- EXPLAIN (ANALYZE, BUFFERS) de la página
+EXPLAIN (ANALYZE, BUFFERS) SELECT "reportes".* FROM "reportes" WHERE "reportes"."estado" = 'pendiente' ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*application='CondotrackBackend'*/
+                                                        QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2553.47..2553.52 rows=20 width=171) (actual time=7.031..7.034 rows=20 loops=1)
+   Buffers: shared hit=1271
+   ->  Sort  (cost=2553.47..2615.24 rows=24708 width=171) (actual time=7.030..7.031 rows=20 loops=1)
+         Sort Key: created_at, id
+         Sort Method: top-N heapsort  Memory: 33kB
+         Buffers: shared hit=1271
+         ->  Seq Scan on reportes  (cost=0.00..1896.00 rows=24708 width=171) (actual time=0.008..5.616 rows=24739 loops=1)
+               Filter: ((estado)::text = 'pendiente'::text)
+               Rows Removed by Filter: 25261
+               Buffers: shared hit=1271
+ Planning Time: 0.066 ms
+ Execution Time: 7.069 ms
+(12 rows)
+
+==============================================================================
+C - Búsqueda por texto
+==============================================================================
+Parámetros: page=1&per_page=20&q=ascensor
+HTTP 200, 20 filas en el cuerpo, X-Total-Count: 4133
+Controlador: 131.7 ms en total (ActiveRecord 114.8 ms, serialización/vistas 14.3 ms)
+Consultas SQL por request: 3
+  - SELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT COUNT(*) FROM "reportes" WHERE (reportes.titulo ILIKE '%ascensor%' OR reportes.descripcion ILIKE '%ascensor%') /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT "reportes".* FROM "reportes" WHERE (reportes.titulo ILIKE '%ascensor%' OR reportes.descripcion ILIKE '%ascensor%') ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*action='index',application='CondotrackBackend',controller='reportes'*/
+
+--- EXPLAIN (ANALYZE, BUFFERS) de COUNT(*) (X-Total-Count)
+Aggregate  (cost=2039.22..2039.23 rows=1 width=8) (actual time=57.739..57.740 rows=1 loops=1)
+  Buffers: shared hit=1271
+  ->  Seq Scan on reportes  (cost=0.00..2021.00 rows=7290 width=0) (actual time=0.024..57.480 rows=4133 loops=1)
+        Filter: (((titulo)::text ~~* '%ascensor%'::text) OR (descripcion ~~* '%ascensor%'::text))
+        Rows Removed by Filter: 45867
+        Buffers: shared hit=1271
+Planning Time: 0.235 ms
+Execution Time: 57.761 ms
+
+--- EXPLAIN (ANALYZE, BUFFERS) de la página
+EXPLAIN (ANALYZE, BUFFERS) SELECT "reportes".* FROM "reportes" WHERE (reportes.titulo ILIKE '%ascensor%' OR reportes.descripcion ILIKE '%ascensor%') ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*application='CondotrackBackend'*/
+                                                        QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2214.98..2215.03 rows=20 width=171) (actual time=56.415..56.420 rows=20 loops=1)
+   Buffers: shared hit=1271
+   ->  Sort  (cost=2214.98..2233.21 rows=7290 width=171) (actual time=56.413..56.416 rows=20 loops=1)
+         Sort Key: created_at, id
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=1271
+         ->  Seq Scan on reportes  (cost=0.00..2021.00 rows=7290 width=171) (actual time=0.025..56.125 rows=4133 loops=1)
+               Filter: (((titulo)::text ~~* '%ascensor%'::text) OR (descripcion ~~* '%ascensor%'::text))
+               Rows Removed by Filter: 45867
+               Buffers: shared hit=1271
+ Planning Time: 0.264 ms
+ Execution Time: 56.473 ms
+(12 rows)
+
+==============================================================================
+D - Filtros combinados
+==============================================================================
+Parámetros: estado=pendiente&page=1&per_page=20&q=ascensor
+HTTP 200, 20 filas en el cuerpo, X-Total-Count: 2040
+Controlador: 69.4 ms en total (ActiveRecord 64.2 ms, serialización/vistas 2.9 ms)
+Consultas SQL por request: 3
+  - SELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT COUNT(*) FROM "reportes" WHERE (reportes.titulo ILIKE '%ascensor%' OR reportes.descripcion ILIKE '%ascensor%') AND "reportes"."estado" = 'pendiente' /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT "reportes".* FROM "reportes" WHERE (reportes.titulo ILIKE '%ascensor%' OR reportes.descripcion ILIKE '%ascensor%') AND "reportes"."estado" = 'pendiente' ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*action='index',application='CondotrackBackend',controller='reportes'*/
+
+--- EXPLAIN (ANALYZE, BUFFERS) de COUNT(*) (X-Total-Count)
+Aggregate  (cost=2155.01..2155.02 rows=1 width=8) (actual time=31.897..31.898 rows=1 loops=1)
+  Buffers: shared hit=1271
+  ->  Seq Scan on reportes  (cost=0.00..2146.00 rows=3603 width=0) (actual time=0.029..31.800 rows=2040 loops=1)
+        Filter: (((estado)::text = 'pendiente'::text) AND (((titulo)::text ~~* '%ascensor%'::text) OR (descripcion ~~* '%ascensor%'::text)))
+        Rows Removed by Filter: 47960
+        Buffers: shared hit=1271
+Planning Time: 0.216 ms
+Execution Time: 31.920 ms
+
+--- EXPLAIN (ANALYZE, BUFFERS) de la página
+EXPLAIN (ANALYZE, BUFFERS) SELECT "reportes".* FROM "reportes" WHERE (reportes.titulo ILIKE '%ascensor%' OR reportes.descripcion ILIKE '%ascensor%') AND "reportes"."estado" = 'pendiente' ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC LIMIT 20 OFFSET 0 /*application='CondotrackBackend'*/
+                                                                     QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2241.87..2241.92 rows=20 width=171) (actual time=32.858..32.863 rows=20 loops=1)
+   Buffers: shared hit=1271
+   ->  Sort  (cost=2241.87..2250.88 rows=3603 width=171) (actual time=32.857..32.859 rows=20 loops=1)
+         Sort Key: created_at, id
+         Sort Method: top-N heapsort  Memory: 34kB
+         Buffers: shared hit=1271
+         ->  Seq Scan on reportes  (cost=0.00..2146.00 rows=3603 width=171) (actual time=0.027..32.680 rows=2040 loops=1)
+               Filter: (((estado)::text = 'pendiente'::text) AND (((titulo)::text ~~* '%ascensor%'::text) OR (descripcion ~~* '%ascensor%'::text)))
+               Rows Removed by Filter: 47960
+               Buffers: shared hit=1271
+ Planning Time: 0.256 ms
+ Execution Time: 32.914 ms
+(12 rows)
+
+==============================================================================
+E - Listado sin paginar (lo que pide la web)
+==============================================================================
+Parámetros: (ninguno)
+HTTP 200, 50000 filas en el cuerpo, X-Total-Count: (no se envía)
+Controlador: 3140.1 ms en total (ActiveRecord 94.5 ms, serialización/vistas 3044.2 ms)
+Consultas SQL por request: 2
+  - SELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='CondotrackBackend',controller='reportes'*/
+  - SELECT "reportes".* FROM "reportes" ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC /*action='index',application='CondotrackBackend',controller='reportes'*/
+
+--- EXPLAIN (ANALYZE, BUFFERS) del listado completo
+EXPLAIN (ANALYZE, BUFFERS) SELECT "reportes".* FROM "reportes" ORDER BY "reportes"."created_at" ASC, "reportes"."id" ASC /*application='CondotrackBackend'*/
+                                                     QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=9946.91..10071.91 rows=50000 width=171) (actual time=27.864..32.290 rows=50000 loops=1)
+   Sort Key: created_at, id
+   Sort Method: external merge  Disk: 9160kB
+   Buffers: shared hit=1271, temp read=1145 written=1147
+   ->  Seq Scan on reportes  (cost=0.00..1771.00 rows=50000 width=171) (actual time=0.009..3.937 rows=50000 loops=1)
+         Buffers: shared hit=1271
+ Planning Time: 0.057 ms
+ Execution Time: 34.953 ms
+(8 rows)
+
