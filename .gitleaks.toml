@@ -1,0 +1,10 @@
+title = "CondoTrack - configuracion de Gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Contrasena de ejemplo que usan solo los tests automatizados"
+regexes = [
+  '''clave-de-prueba-123''',
+]
