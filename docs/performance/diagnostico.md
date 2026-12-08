@@ -90,10 +90,10 @@ Con 5.000 reportes todo está bajo los 10 ms, por eso la medición ANTES (≈ 14
 
 | Hallazgo | Corrección prevista | Escenarios que mejoran |
 |---|---|---|
-| 2 | Poner un límite al listado: que siempre se pagine y tenga un máximo, con compatibilidad para la web | E |
+| 2 | Poner un límite al listado: que siempre se pagine y tenga un máximo, con compatibilidad para la web. **No se hizo en SCRUM-235** (cambia lo que ve la web); ver [`correccion.md`](correccion.md) | E |
 | 3 y 6 | Índices compuestos `(created_at, id)` y `(estado, created_at, id)`, para leer solo las 20 filas necesarias en orden | A, B |
 | 4 | Índices GIN con `pg_trgm` sobre `titulo`, `descripcion` y `torre_unidad` | C, D |
-| 5 | Evaluar si el `COUNT` puede ser más barato una vez que existan los índices | A-D |
+| 5 | Evaluar si el `COUNT` puede ser más barato una vez que existan los índices. Resultado: baja mucho con filtro de texto, pero sin filtro sigue en ≈ 5 ms con 50.000 reportes | A-D |
 | 1 | Nada: no hay N+1 | — |
 
 ## Cómo repetirlo

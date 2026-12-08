@@ -137,3 +137,14 @@ Issue #56 (Jira SCRUM-234).
 | 3 | Documento de diagnóstico con hallazgos y evidencia (5.000 y 50.000 reportes): sin N+1; el listado sin paginar, el orden sin índice y la búsqueda `ILIKE` son los costos reales. | `docs/performance/diagnostico.md`, `docs/performance/evidencia/` |
 
 Tests: `test/lib/datos_prueba_test.rb` (9 tests) comprueba cantidades, repetibilidad, que no toca datos reales, la limpieza y el rechazo en producción.
+
+## Tarea 3 — índices para GET /reportes (backend)
+
+Issue #57 (Jira SCRUM-235).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Índices `(created_at, id)` y `(estado, created_at, id)` para ordenar y paginar sin leer toda la tabla, y GIN `pg_trgm` en `titulo`, `descripcion` y `torre_unidad` para las búsquedas con `ILIKE '%texto%'`. Habilita la extensión `pg_trgm`. Reversible y sin bloquear escrituras (`CONCURRENTLY`). | `db/migrate/20261208000001_add_indices_to_listado_de_reportes.rb`, `db/schema.rb` |
+| 2 | Documento con el antes/después de cada consulta (5.000 y 50.000 reportes) y lo que **no** se cambió (listado sin paginar, `COUNT`). | `docs/performance/correccion.md` |
+
+No cambia el código de la API ni sus respuestas. Tests: `test/models/indices_reportes_test.rb` (6 tests).
