@@ -1,0 +1,241 @@
+fase,escenario,iteracion,tiempo_ms
+antes,A - Listado paginado,1,29
+antes,A - Listado paginado,2,10
+antes,A - Listado paginado,3,13
+antes,A - Listado paginado,4,11
+antes,A - Listado paginado,5,10
+antes,A - Listado paginado,6,10
+antes,A - Listado paginado,7,12
+antes,A - Listado paginado,8,11
+antes,A - Listado paginado,9,11
+antes,A - Listado paginado,10,11
+antes,A - Listado paginado,11,13
+antes,A - Listado paginado,12,10
+antes,A - Listado paginado,13,12
+antes,A - Listado paginado,14,10
+antes,A - Listado paginado,15,12
+antes,A - Listado paginado,16,10
+antes,A - Listado paginado,17,11
+antes,A - Listado paginado,18,11
+antes,A - Listado paginado,19,12
+antes,A - Listado paginado,20,9
+antes,A - Listado paginado,21,10
+antes,A - Listado paginado,22,11
+antes,A - Listado paginado,23,9
+antes,A - Listado paginado,24,17
+antes,A - Listado paginado,25,12
+antes,A - Listado paginado,26,10
+antes,A - Listado paginado,27,11
+antes,A - Listado paginado,28,10
+antes,A - Listado paginado,29,12
+antes,A - Listado paginado,30,10
+antes,B - Filtro por estado,1,13
+antes,B - Filtro por estado,2,15
+antes,B - Filtro por estado,3,10
+antes,B - Filtro por estado,4,11
+antes,B - Filtro por estado,5,10
+antes,B - Filtro por estado,6,11
+antes,B - Filtro por estado,7,14
+antes,B - Filtro por estado,8,12
+antes,B - Filtro por estado,9,13
+antes,B - Filtro por estado,10,11
+antes,B - Filtro por estado,11,13
+antes,B - Filtro por estado,12,11
+antes,B - Filtro por estado,13,12
+antes,B - Filtro por estado,14,11
+antes,B - Filtro por estado,15,10
+antes,B - Filtro por estado,16,11
+antes,B - Filtro por estado,17,11
+antes,B - Filtro por estado,18,11
+antes,B - Filtro por estado,19,10
+antes,B - Filtro por estado,20,13
+antes,B - Filtro por estado,21,11
+antes,B - Filtro por estado,22,11
+antes,B - Filtro por estado,23,11
+antes,B - Filtro por estado,24,14
+antes,B - Filtro por estado,25,10
+antes,B - Filtro por estado,26,13
+antes,B - Filtro por estado,27,10
+antes,B - Filtro por estado,28,11
+antes,B - Filtro por estado,29,14
+antes,B - Filtro por estado,30,11
+antes,C - Búsqueda por texto,1,25
+antes,C - Búsqueda por texto,2,26
+antes,C - Búsqueda por texto,3,22
+antes,C - Búsqueda por texto,4,23
+antes,C - Búsqueda por texto,5,33
+antes,C - Búsqueda por texto,6,22
+antes,C - Búsqueda por texto,7,23
+antes,C - Búsqueda por texto,8,24
+antes,C - Búsqueda por texto,9,22
+antes,C - Búsqueda por texto,10,22
+antes,C - Búsqueda por texto,11,23
+antes,C - Búsqueda por texto,12,24
+antes,C - Búsqueda por texto,13,25
+antes,C - Búsqueda por texto,14,22
+antes,C - Búsqueda por texto,15,23
+antes,C - Búsqueda por texto,16,26
+antes,C - Búsqueda por texto,17,25
+antes,C - Búsqueda por texto,18,24
+antes,C - Búsqueda por texto,19,24
+antes,C - Búsqueda por texto,20,23
+antes,C - Búsqueda por texto,21,24
+antes,C - Búsqueda por texto,22,24
+antes,C - Búsqueda por texto,23,23
+antes,C - Búsqueda por texto,24,24
+antes,C - Búsqueda por texto,25,26
+antes,C - Búsqueda por texto,26,24
+antes,C - Búsqueda por texto,27,24
+antes,C - Búsqueda por texto,28,24
+antes,C - Búsqueda por texto,29,29
+antes,C - Búsqueda por texto,30,23
+antes,D - Filtros combinados,1,38
+antes,D - Filtros combinados,2,17
+antes,D - Filtros combinados,3,35
+antes,D - Filtros combinados,4,18
+antes,D - Filtros combinados,5,18
+antes,D - Filtros combinados,6,18
+antes,D - Filtros combinados,7,18
+antes,D - Filtros combinados,8,21
+antes,D - Filtros combinados,9,18
+antes,D - Filtros combinados,10,20
+antes,D - Filtros combinados,11,19
+antes,D - Filtros combinados,12,19
+antes,D - Filtros combinados,13,18
+antes,D - Filtros combinados,14,19
+antes,D - Filtros combinados,15,19
+antes,D - Filtros combinados,16,18
+antes,D - Filtros combinados,17,18
+antes,D - Filtros combinados,18,18
+antes,D - Filtros combinados,19,18
+antes,D - Filtros combinados,20,19
+antes,D - Filtros combinados,21,17
+antes,D - Filtros combinados,22,17
+antes,D - Filtros combinados,23,17
+antes,D - Filtros combinados,24,18
+antes,D - Filtros combinados,25,21
+antes,D - Filtros combinados,26,19
+antes,D - Filtros combinados,27,17
+antes,D - Filtros combinados,28,18
+antes,D - Filtros combinados,29,16
+antes,D - Filtros combinados,30,18
+despues,A - Listado paginado,1,125
+despues,A - Listado paginado,2,12
+despues,A - Listado paginado,3,11
+despues,A - Listado paginado,4,11
+despues,A - Listado paginado,5,8
+despues,A - Listado paginado,6,10
+despues,A - Listado paginado,7,10
+despues,A - Listado paginado,8,10
+despues,A - Listado paginado,9,11
+despues,A - Listado paginado,10,10
+despues,A - Listado paginado,11,11
+despues,A - Listado paginado,12,10
+despues,A - Listado paginado,13,10
+despues,A - Listado paginado,14,9
+despues,A - Listado paginado,15,12
+despues,A - Listado paginado,16,10
+despues,A - Listado paginado,17,10
+despues,A - Listado paginado,18,10
+despues,A - Listado paginado,19,10
+despues,A - Listado paginado,20,9
+despues,A - Listado paginado,21,12
+despues,A - Listado paginado,22,11
+despues,A - Listado paginado,23,15
+despues,A - Listado paginado,24,11
+despues,A - Listado paginado,25,10
+despues,A - Listado paginado,26,9
+despues,A - Listado paginado,27,13
+despues,A - Listado paginado,28,11
+despues,A - Listado paginado,29,10
+despues,A - Listado paginado,30,11
+despues,B - Filtro por estado,1,11
+despues,B - Filtro por estado,2,13
+despues,B - Filtro por estado,3,27
+despues,B - Filtro por estado,4,13
+despues,B - Filtro por estado,5,10
+despues,B - Filtro por estado,6,10
+despues,B - Filtro por estado,7,9
+despues,B - Filtro por estado,8,12
+despues,B - Filtro por estado,9,10
+despues,B - Filtro por estado,10,11
+despues,B - Filtro por estado,11,10
+despues,B - Filtro por estado,12,11
+despues,B - Filtro por estado,13,10
+despues,B - Filtro por estado,14,15
+despues,B - Filtro por estado,15,10
+despues,B - Filtro por estado,16,10
+despues,B - Filtro por estado,17,10
+despues,B - Filtro por estado,18,10
+despues,B - Filtro por estado,19,11
+despues,B - Filtro por estado,20,12
+despues,B - Filtro por estado,21,11
+despues,B - Filtro por estado,22,10
+despues,B - Filtro por estado,23,12
+despues,B - Filtro por estado,24,13
+despues,B - Filtro por estado,25,11
+despues,B - Filtro por estado,26,12
+despues,B - Filtro por estado,27,10
+despues,B - Filtro por estado,28,10
+despues,B - Filtro por estado,29,11
+despues,B - Filtro por estado,30,11
+despues,C - Búsqueda por texto,1,20
+despues,C - Búsqueda por texto,2,19
+despues,C - Búsqueda por texto,3,18
+despues,C - Búsqueda por texto,4,19
+despues,C - Búsqueda por texto,5,33
+despues,C - Búsqueda por texto,6,18
+despues,C - Búsqueda por texto,7,20
+despues,C - Búsqueda por texto,8,19
+despues,C - Búsqueda por texto,9,18
+despues,C - Búsqueda por texto,10,20
+despues,C - Búsqueda por texto,11,17
+despues,C - Búsqueda por texto,12,17
+despues,C - Búsqueda por texto,13,18
+despues,C - Búsqueda por texto,14,19
+despues,C - Búsqueda por texto,15,16
+despues,C - Búsqueda por texto,16,21
+despues,C - Búsqueda por texto,17,17
+despues,C - Búsqueda por texto,18,17
+despues,C - Búsqueda por texto,19,17
+despues,C - Búsqueda por texto,20,17
+despues,C - Búsqueda por texto,21,19
+despues,C - Búsqueda por texto,22,18
+despues,C - Búsqueda por texto,23,19
+despues,C - Búsqueda por texto,24,17
+despues,C - Búsqueda por texto,25,19
+despues,C - Búsqueda por texto,26,20
+despues,C - Búsqueda por texto,27,18
+despues,C - Búsqueda por texto,28,18
+despues,C - Búsqueda por texto,29,21
+despues,C - Búsqueda por texto,30,18
+despues,D - Filtros combinados,1,16
+despues,D - Filtros combinados,2,15
+despues,D - Filtros combinados,3,15
+despues,D - Filtros combinados,4,14
+despues,D - Filtros combinados,5,16
+despues,D - Filtros combinados,6,15
+despues,D - Filtros combinados,7,22
+despues,D - Filtros combinados,8,15
+despues,D - Filtros combinados,9,16
+despues,D - Filtros combinados,10,16
+despues,D - Filtros combinados,11,14
+despues,D - Filtros combinados,12,15
+despues,D - Filtros combinados,13,16
+despues,D - Filtros combinados,14,16
+despues,D - Filtros combinados,15,15
+despues,D - Filtros combinados,16,16
+despues,D - Filtros combinados,17,15
+despues,D - Filtros combinados,18,19
+despues,D - Filtros combinados,19,14
+despues,D - Filtros combinados,20,18
+despues,D - Filtros combinados,21,16
+despues,D - Filtros combinados,22,14
+despues,D - Filtros combinados,23,14
+despues,D - Filtros combinados,24,16
+despues,D - Filtros combinados,25,17
+despues,D - Filtros combinados,26,13
+despues,D - Filtros combinados,27,17
+despues,D - Filtros combinados,28,17
+despues,D - Filtros combinados,29,19
+despues,D - Filtros combinados,30,17
