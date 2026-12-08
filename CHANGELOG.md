@@ -125,3 +125,15 @@ Issue #54 (Jira SCRUM-244).
 | 3 | Nuevo `.env.example` con todas las variables de entorno, sin valores secretos; `.gitignore` deja de ignorarlo. | `.env.example`, `.gitignore` |
 
 Tests: `test/seeds_test.rb` ahora comprueba la clave de `SEED_PASSWORD`, la clave al azar (se muestra una vez y no se repite al volver a correr los seeds) y que producción sigue exigiendo `SEED_ADMIN_PASSWORD`.
+
+## Tarea 3 — datos de prueba y diagnóstico de rendimiento (backend)
+
+Issue #56 (Jira SCRUM-234).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Tarea rake `datos_prueba:generar` / `datos_prueba:limpiar`: genera reportes, usuarios y categorías de forma repetible (misma semilla, mismos datos), solo toca datos marcados `PERF-T3-` y se niega a correr en producción. | `lib/datos_prueba/generador.rb`, `lib/tasks/datos_prueba.rake` |
+| 2 | Script de diagnóstico de `GET /reportes`: consultas SQL, tiempos del controlador y `EXPLAIN (ANALYZE, BUFFERS)` por escenario. | `script/diagnostico_reportes.rb` |
+| 3 | Documento de diagnóstico con hallazgos y evidencia (5.000 y 50.000 reportes): sin N+1; el listado sin paginar, el orden sin índice y la búsqueda `ILIKE` son los costos reales. | `docs/performance/diagnostico.md`, `docs/performance/evidencia/` |
+
+Tests: `test/lib/datos_prueba_test.rb` (9 tests) comprueba cantidades, repetibilidad, que no toca datos reales, la limpieza y el rechazo en producción.
