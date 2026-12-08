@@ -2,7 +2,36 @@
 
 Compara `GET /reportes` **sin** y **con** los índices de `SCRUM-235` ([`correccion.md`](correccion.md)), con los mismos cuatro escenarios de [`antes.md`](antes.md).
 
-> **Diferencia con `antes.md`.** La medición ANTES de `antes.md` se hizo con Postman Runner sobre el respaldo `condotrack_t3_antes.dump`, que no está en el repositorio. Esta medición **no usa Postman ni ese respaldo**: un script repite las mismas solicitudes sobre una base nueva con el mismo volumen. Por eso compara **ANTES vs DESPUÉS dentro de esta misma ejecución** (misma máquina, mismos datos, mismo código) y **no** contra la tabla de `antes.md`. Sus números son distintos (ahí la media global fue 13,6 ms) porque cambian la máquina y los datos.
+Hay dos mediciones. La **principal es con Postman Collection Runner** (sección siguiente); la segunda, con un script, es complementaria y confirma el mismo orden de magnitud.
+
+## Medición principal: Postman Collection Runner (8 de diciembre de 2026, 12:2x–12:3x)
+
+- **Colección:** [`docs/postman/CondoTrack_T3_collection.json`](../postman/CondoTrack_T3_collection.json), carpeta *Medición* (escenarios A, B, C y D), con la solicitud 01 de inicio de sesión ejecutada una vez.
+- **Runner:** modo Functional, **30 iteraciones**, **retraso de 100 ms**, 120 solicitudes por ejecución. Entorno de Postman con `baseUrl=http://localhost:3000`.
+- **Mismos datos y misma máquina en ambas ejecuciones:** 5.003 reportes (3 de `db:seed` y 5.000 de `bin/rails datos_prueba:generar`, semilla 2026), PostgreSQL 16 en Docker, Rails en `development`, código de `main` (`b4362b6`).
+- **ANTES:** la misma base sin los índices de la migración `20261208000001` (2 índices en `reportes`: `categoria_id` y `usuario_id`). **DESPUÉS:** con la migración aplicada (7 índices). En cada fase se hizo `ANALYZE reportes` y se reinició el servidor.
+- **Resultado de ambas ejecuciones:** 30 iteraciones, 360 pruebas aprobadas, 0 fallidas, todas las respuestas HTTP 200 con el `X-Total-Count` esperado (5.003 / 2.482 / 419 / 199).
+- **Capturas del Runner:** ANTES [`evidencia/postman_antes_runner.jpg`](evidencia/postman_antes_runner.jpg) (promedio de respuesta del Runner **17 ms**) y DESPUÉS [`evidencia/postman_despues_runner.jpg`](evidencia/postman_despues_runner.jpg) (**15 ms**).
+- **Tiempos por solicitud** (extraídos del `console.log` de la colección, que registra `ms` de cada solicitud): [`postman_tiempos.csv`](postman_tiempos.csv). Postman no permite exportar los resultados del Runner en el plan gratuito, por eso se tomaron del log.
+
+| Escenario | Media ANTES (ms) | Media DESPUÉS (ms) | Mediana ANTES → DESPUÉS | P95 ANTES → DESPUÉS | Diferencia de la media |
+|---|---:|---:|---:|---:|---:|
+| A - Listado paginado | 11,67 | 14,40 (10,59 sin la 1.ª solicitud) | 11 → 10 | 13 → 13 | −23,4 % (4,4 % sin la 1.ª) |
+| B - Filtro por estado | 11,63 | 11,53 | 11 → 11 | 14 → 13 | 0,9 % |
+| C - Búsqueda por texto | 24,20 | 18,90 | 24 → 18 | 26 → 21 | 21,9 % |
+| D - Filtros combinados | 19,47 | 15,93 | 18 → 16 | 21 → 19 | 18,2 % |
+| **Global (120 solicitudes)** | **16,74** | **15,19** (14,23 sin las 1.ªs) | 17 → 14 | 26 → 20 | **9,3 %** (13,3 % sin las 1.ªs) |
+
+### Cómo leer la tabla de Postman
+- **La búsqueda de texto es lo que mejora:** C baja ≈ 5,3 ms (22 %) y D ≈ 3,5 ms (18 %): `ILIKE '%ascensor%'` pasa de recorrer toda la tabla a usar el índice `pg_trgm`.
+- **B no cambia** (11,63 vs 11,53 ms): `estado = pendiente` devuelve la mitad de la tabla (2.482 de 5.003) y el índice casi no ayuda.
+- **El máximo de A en DESPUÉS (125 ms) es la primera solicitud tras reiniciar el servidor** (carga de código en `development`), no un efecto del índice. Por eso la media de A parece empeorar (−23 %); sin esa solicitud, A mejora ≈ 4 % y la mediana pasa de 11 a 10 ms. En ANTES esa primera solicitud no fue tan lenta (29 ms) porque el servidor ya estaba tibio.
+- **Con 5.003 reportes la mejora en tiempo absoluto es pequeña** (≈ 1,5 ms de media global, ≈ 2,5 ms sin las primeras solicitudes). Es latencia secuencial en una sola máquina, `development`, con 30 muestras por escenario: no es una prueba de concurrencia ni un pronóstico de producción. En el `EXPLAIN` de [`correccion.md`](correccion.md) la consulta de la página de C baja de 6,2 a 0,7 ms con 5.000 reportes y de 56 a 0,3 ms con 50.000.
+- **Relación con `antes.md`:** la medición ANTES de Javier (`antes.md`, Postman, mismo método) se hizo sobre otro respaldo de datos y otra ejecución; los números de esta página no se comparan con los suyos, sino ANTES contra DESPUÉS dentro de esta misma sesión.
+
+## Medición complementaria con un script
+
+> Se hizo antes de la medición con Postman para validar el procedimiento. Repite las mismas solicitudes con `Net::HTTP`, en dos rondas ANTES/DESPUÉS, sobre una base recreada con el mismo volumen. No sustituye a la medición con Postman: sirve de contraste.
 
 ## Identificación
 - **Fecha:** 8 de diciembre de 2026.
