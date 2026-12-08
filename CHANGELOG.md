@@ -148,3 +148,14 @@ Issue #57 (Jira SCRUM-235).
 | 2 | Documento con el antes/después de cada consulta (5.000 y 50.000 reportes) y lo que **no** se cambió (listado sin paginar, `COUNT`). | `docs/performance/correccion.md` |
 
 No cambia el código de la API ni sus respuestas. Tests: `test/models/indices_reportes_test.rb` (6 tests).
+
+## Tarea 3 — policy de reportes (backend)
+
+Issue #59 (Jira SCRUM-237).
+
+| # | Cambio | Dónde |
+|---|---|---|
+| 1 | Las reglas de quién edita o elimina un reporte salen del controlador a `ReportePolicy`; el controlador solo pregunta y responde 403. Mismos códigos y mismos mensajes. | `app/policies/reporte_policy.rb`, `app/controllers/reportes_controller.rb` |
+| 2 | Documento de la mejora arquitectónica: problema, decisión, diagramas antes/después y alternativas descartadas (Pundit, CanCanCan, métodos en el modelo, concern). | `docs/arquitectura/mejora.md` |
+
+Tests: los de autorización existentes pasan sin cambios; `test/policies/reporte_policy_test.rb` (9 tests) prueba cada regla sin HTTP.
