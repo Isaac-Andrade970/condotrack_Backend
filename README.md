@@ -141,6 +141,10 @@ Esta tabla está cubierta por tests: `test/integration/cobertura_401_403_test.rb
 inválido) y el `403` para quien no tiene permiso, sin dejar cambios en la base. Si se agrega una ruta nueva sin
 declararla en esa tabla (o en la lista de rutas públicas), el test falla; así no queda ningún endpoint sin proteger por olvido.
 
+Las reglas de quién puede editar o eliminar un reporte viven en `app/policies/reporte_policy.rb` (el controlador solo
+pregunta y responde `403`), con sus propios tests en `test/policies/`. La decisión y las alternativas descartadas están
+en [`docs/arquitectura/mejora.md`](docs/arquitectura/mejora.md).
+
 ## Variables de entorno
 
 | Variable | Para qué | Por defecto |
