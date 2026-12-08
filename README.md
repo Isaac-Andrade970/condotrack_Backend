@@ -178,6 +178,22 @@ Volver a correr los seeds no duplica nada y deja el rol de cada usuario como en 
 En **producción** los seeds no crean claves conocidas ni datos de ejemplo: solo el administrador, con
 `SEED_ADMIN_PASSWORD` (obligatoria) y `SEED_ADMIN_EMAIL` (opcional, por defecto `admin@condotrack.cl`).
 
+## Datos de prueba para medir rendimiento
+
+Para medir `GET /reportes` con volúmenes realistas hay una tarea rake que genera reportes, usuarios y categorías:
+
+```bash
+CANTIDAD=5000 USUARIOS=50 SEMILLA=2026 bin/rails datos_prueba:generar   # los valores por defecto
+bin/rails datos_prueba:limpiar                                          # borra solo lo generado
+```
+
+- **Repetible:** con la misma `SEMILLA` salen siempre los mismos reportes, y volver a ejecutarla reemplaza los anteriores en vez de duplicarlos.
+- **No toca datos reales:** solo crea y borra reportes cuyo título empieza con `PERF-T3-` y usuarios `perf-t3-NNN@condotrack.test`. Las categorías que ya existen se reutilizan.
+- **No corre en producción:** se niega a ejecutarse con `RAILS_ENV=production`.
+- Los usuarios de prueba reciben una clave aleatoria que no se guarda: solo son autores de los reportes.
+
+El diagnóstico hecho con estos datos está en [`docs/performance/diagnostico.md`](docs/performance/diagnostico.md) (se repite con `bin/rails runner script/diagnostico_reportes.rb`).
+
 ## Tests, lint y seguridad
 
 ```bash
